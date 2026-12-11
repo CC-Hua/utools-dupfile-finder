@@ -1,26 +1,58 @@
 {
   "main": "index.html",
+  "version": "1.0.1",
   "logo": "logo.png",
-  "preload": "preload/services.js",
+  "preload": "preload.js",
   "pluginSetting": {
-    "single": true
+    "single": true,
+    "height": 800
   },
   "features": [
     {
-      "code": "duplicate-finder",
-      "description": "按文件内容识别重复文件；扫描只读，可选的一键清理需逐组预览与二次确认",
+      "code": "video-dedup",
+      "description": "扫描文件夹查找重复文件、重复视频与内容相似的视频，可视化对比并清理",
+      "icon": "logo.png",
       "cmds": [
+        "视频查重",
+        "重复视频",
+        "相似视频",
+        "视频去重",
         "文件查重",
         "重复文件",
-        "查找重复文件",
-        "清理重复文件",
-        "删除重复文件",
+        "文件去重",
         {
           "type": "files",
+          "label": "视频查重",
           "fileType": "directory",
-          "label": "扫描此文件夹查重",
-          "minLength": 1,
           "maxLength": 10
+        },
+        {
+          "type": "files",
+          "label": "视频查重",
+          "fileType": "file",
+          "extensions": [
+            "mp4",
+            "mkv",
+            "avi",
+            "mov",
+            "wmv",
+            "flv",
+            "webm",
+            "m4v",
+            "ts",
+            "m2ts",
+            "mpg",
+            "mpeg",
+            "rmvb",
+            "rm",
+            "3gp",
+            "vob",
+            "asf",
+            "f4v",
+            "ogv",
+            "divx"
+          ],
+          "maxLength": 200
         }
       ]
     }
