@@ -851,6 +851,10 @@
         if (keep) keeps[group.id] = keep.path;
       }
       const res = await services.deleteFiles(paths, S.taskId, keeps, permanent ? "permanent" : "trash");
+      if (res.cancelled) {
+        toast(res.unconfirmed ? "当前环境无法弹出确认框，已取消永久删除；请改用「移到回收站」" : "已取消删除");
+        return;
+      }
       for (const p of res.deleted) S.selected.delete(p);
       S.result = services.getResult(S.taskId);
       if (S.result) renderResult(S.result);
