@@ -2,7 +2,7 @@
   "name": "utools-video-dedup",
   "version": "1.0.1",
   "private": true,
-  "description": "视频查重 - uTools 插件应用",
+  "description": "文件查重 - uTools 插件应用",
   "type": "commonjs",
   "dependencies": {}
 }

@@ -18,13 +18,13 @@
         "重复文件",
         {
           "type": "files",
-          "label": "视频查重",
+          "label": "文件查重",
           "fileType": "directory",
           "maxLength": 10
         },
         {
           "type": "files",
-          "label": "视频查重",
+          "label": "文件查重",
           "fileType": "file",
           "extensions": [
             "mp4",

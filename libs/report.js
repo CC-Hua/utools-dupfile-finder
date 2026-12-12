@@ -173,7 +173,7 @@ async function buildReport(result, options) {
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>视频查重报告 ${fmtDate(result.finishedAt)}</title>
+<title>${stats.mode === "files" ? "文件查重报告" : "视频查重报告"} ${fmtDate(result.finishedAt)}</title>
 <style>
 :root{
   --bg:#f5f6f8; --card:#ffffff; --line:#e6e8ec; --text:#1f2328; --muted:#6b7280;
@@ -270,9 +270,9 @@ footer{margin-top:26px;font-size:12px;color:var(--muted);text-align:center}
     ${barRows || '<div class="sub">没有发现重复或相似的视频</div>'}
   </div>
 
-  ${groupHtml || '<div class="card"><h2>结果</h2><div class="sub">未发现重复或内容相似的视频。</div></div>'}
+  ${groupHtml || `<div class="card"><h2>结果</h2><div class="sub">未发现${stats.mode === "files" ? "重复文件" : "重复或内容相似的视频"}。</div></div>`}
 
-  <footer>由 uTools 插件「视频查重」生成 · 报告内的建议保留项仅供参考，删除前请自行确认</footer>
+  <footer>由 uTools 插件「文件查重」生成 · 报告内的建议保留项仅供参考，删除前请自行确认</footer>
 </div>
 </body>
 </html>`;
@@ -355,7 +355,7 @@ function buildTextReport(result, options) {
 
   lines.push("");
   lines.push(thin);
-  lines.push("由 uTools 插件「视频查重」生成 · 建议保留项仅供参考，删除前请自行确认");
+  lines.push("由 uTools 插件「文件查重」生成 · 建议保留项仅供参考，删除前请自行确认");
   return "\uFEFF" + lines.join("\r\n") + "\r\n";
 }
 

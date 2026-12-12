@@ -575,7 +575,11 @@ window.services = {
     if (!task || !task.result) return { ok: false, error: "没有可导出的结果" };
     const isTxt = format === "txt";
     const ext = isTxt ? "txt" : "html";
-    const defaultPath = path.join(utools.getPath("downloads"), `视频查重报告_${timestamp()}.${ext}`);
+    const isFiles = task.result.stats && task.result.stats.mode === "files";
+    const defaultPath = path.join(
+      utools.getPath("downloads"),
+      `${isFiles ? "文件查重报告" : "视频查重报告"}_${timestamp()}.${ext}`
+    );
     const target = utools.showSaveDialog({
       title: isTxt ? "保存查重报告（TXT）" : "保存查重报告",
       defaultPath,
